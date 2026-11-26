@@ -1,0 +1,20 @@
+{
+  "name": "مِدْرَار — واحة الاستغفار والمصحف والعبادات",
+  "short_name": "مِدْرَار",
+  "description": "تطبيق مدرار للاستغفار، بناء المسجد المبارك، المصحف الشريف، ومتابعة العبادات — صدقة جارية",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E1411",
+  "theme_color": "#4A6741",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
