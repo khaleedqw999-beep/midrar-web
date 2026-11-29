@@ -232,8 +232,13 @@
       background: rgba(0,0,0,0.04); border-bottom: 1px solid var(--border);
     }
     .quran-body {
-      flex: 1; overflow-y: auto; padding: 18px 22px 28px;
-      font-family: 'Amiri', serif; text-align: center; line-height: 2.15;
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 22px 34px;
+      text-align: center;
+      font-family: 'Amiri Quran', 'Geeza Pro', 'Traditional Arabic', serif;
+      line-height: 2.35;
+      letter-spacing: 0;
     }
     .quran-bottom {
       display: flex; gap: 8px; padding: 12px 16px calc(var(--safe-bottom) + 12px);
@@ -252,6 +257,9 @@
     }
     #eyes-free-overlay.open { display: flex; }
   </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
 </head>
 <body data-theme="dark" data-accent="olive">
 <div id="app">
