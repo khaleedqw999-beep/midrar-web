@@ -256,6 +256,113 @@
       padding: 80px 24px 60px; text-align: center;
     }
     #eyes-free-overlay.open { display: flex; }
+
+    /* ONBOARDING SHEET */
+    #onboarding-modal {
+      position: fixed; inset: 0; z-index: 110;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: none; flex-direction: column; justify-content: flex-end;
+    }
+    #onboarding-modal.open { display: flex; }
+    .onb-sheet {
+      position: relative; width: 100%; max-width: 520px; margin: 0 auto;
+      height: calc(100dvh - 18px - var(--safe-top));
+      background: var(--bg); color: var(--text);
+      border-radius: 30px 30px 0 0;
+      display: flex; flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.35);
+      border-top: 1px solid var(--border);
+    }
+    .onb-glow-1 {
+      position: absolute; width: 260px; height: 260px; border-radius: 50%;
+      background: var(--accent); opacity: 0.12; filter: blur(55px);
+      top: -90px; right: -70px; pointer-events: none;
+    }
+    .onb-glow-2 {
+      position: absolute; width: 200px; height: 200px; border-radius: 50%;
+      background: #C68A2E; opacity: 0.09; filter: blur(55px);
+      bottom: 80px; left: -70px; pointer-events: none;
+    }
+    .onb-top {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 22px 8px;
+    }
+    .onb-brand {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 17px; font-weight: 800; color: var(--accent);
+    }
+    .onb-skip {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .onb-body {
+      position: relative; z-index: 2; flex: 1; overflow-y: auto;
+      padding: 12px 24px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .onb-slide {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      gap: 14px; animation: onbFadeIn 0.28s ease;
+    }
+    @keyframes onbFadeIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .onb-icon-ring {
+      width: 82px; height: 82px; border-radius: 50%;
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 36px; border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+    }
+    .onb-title { font-size: 24px; font-weight: 800; line-height: 1.3; }
+    .onb-sub { font-size: 13.5px; color: var(--muted); line-height: 1.75; max-width: 360px; }
+    .onb-ayah { font-size: 15px; font-weight: 700; color: var(--accent); line-height: 1.9; padding: 0 6px; }
+    .onb-bullets {
+      width: 100%; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 16px; text-align: right;
+      display: flex; flex-direction: column; gap: 11px; margin-top: 4px;
+    }
+    .onb-bullet { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; font-weight: 600; line-height: 1.55; }
+    .onb-bullet-ic { color: var(--accent); font-weight: 800; flex-shrink: 0; margin-top: 1px; }
+    .onb-form { width: 100%; text-align: right; display: flex; flex-direction: column; gap: 14px; }
+    .onb-field-lbl { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; display: block; }
+    .onb-input {
+      width: 100%; box-sizing: border-box; border-radius: 16px;
+      border: 1.4px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 13px 15px; font-size: 14.5px; font-weight: 600; outline: none;
+      transition: border-color 0.2s;
+    }
+    .onb-input:focus { border-color: var(--accent); }
+    .onb-gender-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .onb-gender-btn {
+      display: flex; align-items: center; gap: 9px; padding: 12px 13px;
+      border-radius: 16px; border: 1.4px solid var(--border); background: var(--surface);
+      color: var(--text); cursor: pointer; text-align: right; transition: all 0.2s;
+    }
+    .onb-gender-btn.selected { color: #fff; border-color: transparent; }
+    .onb-footer {
+      position: relative; z-index: 2;
+      padding: 10px 24px calc(22px + var(--safe-bottom));
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+    }
+    .onb-dots { display: flex; align-items: center; gap: 7px; }
+    .onb-dot {
+      height: 7px; width: 8px; border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 24%, transparent);
+      transition: all 0.28s ease;
+    }
+    .onb-dot.active { width: 26px; background: var(--accent); }
+    .onb-cta {
+      width: 100%; height: 52px; border-radius: 999px; border: none;
+      background: var(--accent); color: #fff; font-size: 15.5px; font-weight: 800;
+      cursor: pointer; box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 32%, transparent);
+    }
+    .onb-err {
+      font-size: 12.5px; font-weight: 700; color: #EF4444;
+      display: none; align-items: center; gap: 6px;
+    }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -547,6 +654,23 @@
 
 
 
+<!-- ONBOARDING MODAL (First-Time Welcome + Features + Profile Setup) -->
+<div id="onboarding-modal">
+  <div class="onb-sheet">
+    <div class="onb-glow-1"></div>
+    <div class="onb-glow-2"></div>
+    <div class="onb-top">
+      <div class="onb-brand">💧 مِدْرَار</div>
+      <button id="onb-skip-btn" class="onb-skip" onclick="handleOnboardingSkip()">تخطي</button>
+    </div>
+    <div class="onb-body" id="onb-body"></div>
+    <div class="onb-footer">
+      <div class="onb-dots" id="onb-dots"></div>
+      <button id="onb-cta-btn" class="onb-cta" onclick="handleOnboardingNext()">التالي</button>
+    </div>
+  </div>
+</div>
+
 <!-- FLOATING BOTTOM-LEFT GEMINI SPARKLE AI BUTTON (Visible on Oasis, Worship, Impact) -->
 <button id="fab-midrar-ai" onclick="openAiModal('heart')" aria-label="مُعين مِدْرَار الذكي" style="position:fixed;left:16px;bottom:88px;z-index:55;width:52px;height:52px;border-radius:50%;border:1.5px solid #34D399;background:rgba(15,38,30,0.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(16,185,129,0.32);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform 0.18s ease,opacity 0.2s ease;">
   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -660,7 +784,9 @@ let state = (() => {
   const def = {
     userId: 'web_' + Math.random().toString(36).slice(2, 11),
     userName: '',
+    userAge: 0,
     userGender: 'male',
+    hasCompletedOnboarding: false,
     totalIstighfar: 0,
     todayCount: 0,
     dailyGoal: 500,
@@ -1173,8 +1299,7 @@ function renderProfile() {
   });
 }
 function editProfile() {
-  const name = prompt("اكتب اسمك مع اللقب للظهور في التصنيف:", state.userName || "");
-  if (name !== null && name.trim()) { state.userName = name.trim(); saveState(); renderProfile(); syncLeaderboard(); }
+  openOnboarding(true);
 }
 function setAccent(a) { state.accent = a; document.body.dataset.accent = a; saveState(); renderProfile(); }
 function setTheme(t) { state.theme = t; document.body.dataset.theme = t; saveState(); }
@@ -1188,6 +1313,193 @@ const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
 const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
 if (isIOS && !isStandalone && !localStorage.getItem('midrar_hide_install')) {
   document.getElementById('ios-install-banner').style.display = 'flex';
+}
+
+// =========================================================================
+// ONBOARDING (5-Slide Welcome + Features + Name/Identity Setup)
+// =========================================================================
+let onbStep = 0;
+let onbEditMode = false;
+let onbDraftName = '';
+let onbDraftAge = '';
+let onbDraftGender = 'male';
+
+function openOnboarding(editMode = false) {
+  onbEditMode = editMode;
+  onbDraftName = state.userName || '';
+  onbDraftAge = state.userAge > 0 ? String(state.userAge) : '';
+  onbDraftGender = state.userGender || 'male';
+  onbStep = editMode ? 4 : 0;
+  document.getElementById('onboarding-modal').classList.add('open');
+  renderOnboarding();
+}
+
+function closeOnboarding() {
+  document.getElementById('onboarding-modal').classList.remove('open');
+}
+
+function handleOnboardingSkip() {
+  if (onbEditMode) {
+    closeOnboarding();
+  } else {
+    onbStep = 4;
+    renderOnboarding();
+  }
+}
+
+function handleOnboardingNext() {
+  if (onbStep < 4) {
+    onbStep += 1;
+    renderOnboarding();
+    return;
+  }
+  const nameEl = document.getElementById('onb-name-input');
+  const ageEl = document.getElementById('onb-age-input');
+  const errEl = document.getElementById('onb-err-msg');
+  const trimmed = (nameEl ? nameEl.value : onbDraftName).trim();
+  if (!trimmed) {
+    if (errEl) {
+      errEl.textContent = '⚠️ يرجى كتابة الاسم مع اللقب أولاً';
+      errEl.style.display = 'flex';
+    }
+    if (nameEl) nameEl.focus();
+    return;
+  }
+  const rawAge = (ageEl ? ageEl.value : onbDraftAge).trim();
+  const parsedAge = rawAge ? parseInt(rawAge, 10) : 0;
+  if (rawAge && (isNaN(parsedAge) || parsedAge <= 0 || parsedAge > 120)) {
+    if (errEl) {
+      errEl.textContent = '⚠️ يرجى إدخال عمر صحيح';
+      errEl.style.display = 'flex';
+    }
+    if (ageEl) ageEl.focus();
+    return;
+  }
+  state.userName = trimmed;
+  state.userAge = parsedAge || 0;
+  state.userGender = onbDraftGender;
+  state.accent = onbDraftGender === 'female' ? 'rose' : 'olive';
+  state.hasCompletedOnboarding = true;
+  document.body.dataset.accent = state.accent;
+  saveState();
+  renderProfile();
+  if (typeof syncLeaderboard === 'function') syncLeaderboard();
+  closeOnboarding();
+}
+
+function setOnbGender(g) {
+  const nameEl = document.getElementById('onb-name-input');
+  const ageEl = document.getElementById('onb-age-input');
+  if (nameEl) onbDraftName = nameEl.value;
+  if (ageEl) onbDraftAge = ageEl.value;
+  onbDraftGender = g;
+  document.body.dataset.accent = g === 'female' ? 'rose' : 'olive';
+  renderOnboarding();
+}
+
+function renderOnboarding() {
+  const body = document.getElementById('onb-body');
+  const dots = document.getElementById('onb-dots');
+  const skipBtn = document.getElementById('onb-skip-btn');
+  const ctaBtn = document.getElementById('onb-cta-btn');
+
+  skipBtn.style.display = (onbEditMode || onbStep < 4) ? 'inline-flex' : 'none';
+  skipBtn.textContent = onbEditMode ? 'إغلاق' : 'تخطي';
+  ctaBtn.textContent = onbStep === 4 ? (onbEditMode ? 'حفظ التعديلات' : 'ابدأ رحلة الغيث') : 'التالي';
+
+  dots.innerHTML = [0, 1, 2, 3, 4].map(i => `<div class="onb-dot ${i === onbStep ? 'active' : ''}"></div>`).join('');
+
+  if (onbStep === 0) {
+    body.innerHTML = `
+      <div class="onb-slide">
+        <div class="onb-icon-ring">💧</div>
+        <div class="onb-title">أهلاً بك في مِدْرَار</div>
+        <div class="onb-ayah">﴿ فَقُلْتُ اسْتَغْفِرُوا رَبَّكُمْ إِنَّهُ كَانَ غَفَّارًا ۝ يُرْسِلِ السَّمَاءَ عَلَيْكُم مِّدْرَارًا ﴾</div>
+        <div class="onb-sub">واحتك اليومية للاستغفار، الذكر بالصوت أو اللمس، المصحف الشريف، ومتابعة عباداتك الخمس بكل هدوء وسكينة.</div>
+      </div>`;
+  } else if (onbStep === 1) {
+    body.innerHTML = `
+      <div class="onb-slide">
+        <div class="onb-icon-ring">🌿</div>
+        <div class="onb-title">واحة حيّة تنمو بذكرك</div>
+        <div class="onb-sub">كل تسبيحة واستغفارة تسقي واحتك وتُزهر أرضك ثم تعمّر المسجد المبارك.</div>
+        <div class="onb-bullets">
+          <div class="onb-bullet"><span class="onb-bullet-ic">✓</span><span>رحلة ١٥,٠٠٠ ذكر للواحة، ثم مرحلة المسجد المبارك حتى ١٠٠,٠٠٠ ذكر</span></div>
+          <div class="onb-bullet"><span class="onb-bullet-ic">✓</span><span>الذكر باللمس أو عبر الميكروفون مع عدّاد تفاعلي ومؤثرات هادئة</span></div>
+          <div class="onb-bullet"><span class="onb-bullet-ic">✓</span><span>مؤثرات مطر وغيوم حية تتفاعل مع كل ضغطة</span></div>
+        </div>
+      </div>`;
+  } else if (onbStep === 2) {
+    body.innerHTML = `
+      <div class="onb-slide">
+        <div class="onb-icon-ring">🕌</div>
+        <div class="onb-title">العبادات والمصحف الكامل</div>
+        <div class="onb-sub">المصحف، الصلوات الخمس، أذكار الصباح والمساء والنوم، والقبلة في مكان واحد.</div>
+        <div class="onb-bullets">
+          <div class="onb-bullet"><span class="onb-bullet-ic">✓</span><span>المصحف الشريف كاملاً (٦٠٤ صفحة) بالرسم العثماني ومخطّط الورد اليومي</span></div>
+          <div class="onb-bullet"><span class="onb-bullet-ic">✓</span><span>مواقيت صلاة تلقائية لمدينتك مع عدّاد تنازلي حي وبوصلة قبلة</span></div>
+          <div class="onb-bullet"><span class="onb-bullet-ic">✓</span><span>مُعين مِدْرَار الذكي لاقتراح الأذكار وتأمّل الآيات</span></div>
+        </div>
+      </div>`;
+  } else if (onbStep === 3) {
+    body.innerHTML = `
+      <div class="onb-slide">
+        <div class="onb-icon-ring">🏆</div>
+        <div class="onb-title">تنافس في الخير بلا ضجيج</div>
+        <div class="onb-sub">﴿ وَفِي ذَٰلِكَ فَلْيَتَنَافَسِ الْمُتَنَافِسُونَ ﴾</div>
+        <div class="onb-bullets">
+          <div class="onb-bullet"><span class="onb-bullet-ic">✓</span><span>لوحة الذاكرين العالمية بمشاركة مستخدمي الأندرويد والآيفون</span></div>
+          <div class="onb-bullet"><span class="onb-bullet-ic">✓</span><span>وسام الإنجاز الذهبي 🏅 عند إتمام دورة ١٥,٠٠٠ ذكر</span></div>
+          <div class="onb-bullet"><span class="onb-bullet-ic">✓</span><span>تخصيص كامل لألوان الهوية والمظهر النهاري والليلي</span></div>
+        </div>
+      </div>`;
+  } else {
+    const isMale = onbDraftGender !== 'female';
+    body.innerHTML = `
+      <div class="onb-slide" style="align-items:stretch;text-align:right;">
+        <div style="text-align:center;margin-bottom:4px;">
+          <div class="onb-title" style="font-size:22px;">خصّص ملفك في مدرار</div>
+          <div class="onb-sub" style="margin:4px auto 0;font-size:12.5px;">سجّل اسمك للظهور في لوحة الذاكرين وتخصيص تجربتك</div>
+        </div>
+        <div class="onb-form">
+          <div>
+            <label class="onb-field-lbl" for="onb-name-input">الاسم مع اللقب</label>
+            <input id="onb-name-input" class="onb-input" type="text" placeholder="مثال: خالد الفقيه" value="${onbDraftName.replace(/"/g, '&quot;')}" oninput="onbDraftName=this.value" />
+          </div>
+          <div>
+            <label class="onb-field-lbl" for="onb-age-input">العمر (اختياري)</label>
+            <input id="onb-age-input" class="onb-input" type="number" inputmode="numeric" placeholder="مثال: 24" value="${onbDraftAge}" oninput="onbDraftAge=this.value" />
+          </div>
+          <div>
+            <label class="onb-field-lbl">اختر الهوية (يمكنك تغيير الألوان لاحقاً من الإعدادات)</label>
+            <div class="onb-gender-row">
+              <button type="button" class="onb-gender-btn ${isMale ? 'selected' : ''}" style="${isMale ? 'background:#4A6741;' : ''}" onclick="setOnbGender('male')">
+                <span style="width:14px;height:14px;border-radius:50%;background:#4A6741;border:1.5px solid rgba(255,255,255,0.7);flex-shrink:0;"></span>
+                <div>
+                  <div style="font-size:14px;font-weight:800;">ذكر</div>
+                  <div style="font-size:11px;opacity:0.82;">أخضر زيتوني</div>
+                </div>
+              </button>
+              <button type="button" class="onb-gender-btn ${!isMale ? 'selected' : ''}" style="${!isMale ? 'background:#C8467C;' : ''}" onclick="setOnbGender('female')">
+                <span style="width:14px;height:14px;border-radius:50%;background:#C8467C;border:1.5px solid rgba(255,255,255,0.7);flex-shrink:0;"></span>
+                <div>
+                  <div style="font-size:14px;font-weight:800;">أنثى</div>
+                  <div style="font-size:11px;opacity:0.82;">وردي هادئ</div>
+                </div>
+              </button>
+            </div>
+          </div>
+          <div id="onb-err-msg" class="onb-err"></div>
+        </div>
+      </div>`;
+  }
+}
+
+if (!state.hasCompletedOnboarding && !state.userName) {
+  openOnboarding(false);
+} else if (state.userName && !state.hasCompletedOnboarding) {
+  state.hasCompletedOnboarding = true;
+  saveState();
 }
 
 

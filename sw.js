@@ -1,4 +1,4 @@
-const CACHE_NAME = 'midrar-pwa-v5-4';
+const CACHE_NAME = 'midrar-pwa-v5-5';
 const CORE_ASSETS = [
   './',
   './index.html',
